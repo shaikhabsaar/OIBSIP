@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absaar's Thermometer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="page">
+    <header>
+      <h1>Absaar's Thermometer</h1>
+      <p>One temperature, three scales. Type a value or drag the black marker.</p>
+    </header>
+
+    <div class="layout">
+      <section class="instrument">
+        <div class="heads"><span>°C</span><span>°F</span><span>K</span></div>
+        <div id="scale">
+          <div class="tube"><div id="mercury"></div></div>
+          <div class="bulb"></div>
+          <input type="range" id="slider" min="-50" max="110" aria-label="Drag to set temperature in Celsius">
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="form" novalidate>
+          <label for="value">Temperature</label>
+          <div class="row">
+            <input type="text" id="value" inputmode="decimal" placeholder="e.g. 36.6" autocomplete="off">
+            <select id="unit" aria-label="Input unit">
+              <option value="C">Celsius</option>
+              <option value="F">Fahrenheit</option>
+              <option value="K">Kelvin</option>
+            </select>
+          </div>
+          <button type="submit" class="convert">Convert</button>
+        </form>
+
+        <p class="presets">Try:
+          <button type="button" data-c="0">ice</button>
+          <button type="button" data-c="25">room</button>
+          <button type="button" data-c="37">body</button>
+          <button type="button" data-c="100">boiling water</button>
+        </p>
+
+        <p id="error" role="alert"></p>
+
+        <table aria-live="polite">
+          <tr><th>Celsius</th><td id="c">--</td></tr>
+          <tr><th>Fahrenheit</th><td id="f">--</td></tr>
+          <tr><th>Kelvin</th><td id="k">--</td></tr>
+        </table>
+
+        <h2>The working</h2>
+        <p id="working"></p>
+      </section>
+    </div>
+
+    <footer>Built by Shaikh Absaar with HTML, CSS and JavaScript.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
