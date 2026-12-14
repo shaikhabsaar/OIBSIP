@@ -1,0 +1,153 @@
+
+:root {
+  --blue: #2457d6;
+  --dark: #13203b;
+  --grey: #55627a;
+  --tint: #eef3ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--dark);
+  background: #ffffff;
+}
+
+a { color: var(--blue); }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.9rem 8%;
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(19, 32, 59, 0.08);
+}
+
+.navbar a { color: var(--dark); text-decoration: none; }
+.navbar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; font-weight: 500; }
+.navbar nav a:hover, .logo span, h1 span { color: var(--blue); }
+.logo { font-size: 1.3rem; font-weight: 700; }
+
+section, footer { padding: 4rem 8%; scroll-margin-top: 80px; }
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: linear-gradient(160deg, var(--tint), #ffffff 70%);
+}
+
+.hero > div { flex: 1 1 100%; text-align: center; }
+.hero .lead { margin-left: auto; margin-right: auto; }
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 30px;
+  background: #ddf6e6;
+  color: #14683a;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.2; margin: 1rem 0 0.4rem; }
+.role { font-size: 1.25rem; font-weight: 500; }
+.lead { color: var(--grey); max-width: 480px; margin: 0.6rem 0 1.6rem; }
+
+.btn {
+  display: inline-block;
+  margin: 0 0.6rem 0.6rem 0;
+  padding: 0.75rem 1.8rem;
+  border: 2px solid var(--blue);
+  border-radius: 10px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+
+.btn.light { background: #ffffff; color: var(--blue); }
+.btn:hover { transform: translateY(-3px); }
+
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1.8rem 8%;
+  background: var(--dark);
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.stats strong { display: block; font-size: 1.8rem; color: #8fb0ff; }
+
+h2 { font-size: 1.9rem; text-align: center; margin-bottom: 2rem; }
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.4rem auto 0;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+.text { max-width: 720px; margin: 0 auto 2rem; text-align: center; color: var(--grey); }
+.tint { background: var(--tint); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem;
+  border: 1px solid #dce4f5;
+  border-radius: 14px;
+  background: #ffffff;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.box:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(36, 87, 214, 0.15); }
+.box h3 { font-size: 1.1rem; line-height: 1.4; }
+.box p { color: var(--grey); }
+.box .tech { color: var(--blue); font-size: 0.85rem; font-weight: 500; }
+.box a { margin-top: auto; font-weight: 500; }
+
+.education { max-width: 720px; margin: 0 auto; text-align: center; }
+
+footer { background: var(--dark); color: #ffffff; text-align: center; overflow-wrap: anywhere; }
+footer a { color: #8fb0ff; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; margin-top: 1rem; }
+
+/* Phones */
+@media (max-width: 600px) {
+  .navbar { justify-content: center; padding: 0.7rem 4%; }
+  .navbar nav { gap: 0.2rem 0.9rem; font-size: 0.82rem; }
+  section, footer { padding: 2.8rem 6%; scroll-margin-top: 120px; }
+  .hero { text-align: center; }
+  .lead { margin-left: auto; margin-right: auto; }
+  .btn { width: 100%; margin-right: 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
